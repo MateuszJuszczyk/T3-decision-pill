@@ -45,6 +45,11 @@ export function patch(files) {
     + text.slice(cut)
   files.set(chat, `import{DecisionPill as __DecisionPill}from"./decision-pill.js";${text}`)
 
+  // T3 Code scrolls a sent message to 24px below the top. The pill floats there, so messages stop below it.
+  for (const [file, code] of files) if (code.includes('anchorOffset:24}') && code.includes('viewOffset:24}'))
+    files.set(file, code.replaceAll('anchorOffset:24}', 'anchorOffset:60}').replaceAll('viewOffset:24}', 'viewOffset:60}')
+      .replace(/(scroll:[\w$]+)\+25,(scrollLength:[\w$]+\.scrollLength)-25\}/, '$1+61,$2-61}'))
+
   const lines = []
   const use = (pattern, what, ...as) => {
     const {file, names} = find(files, pattern, what)

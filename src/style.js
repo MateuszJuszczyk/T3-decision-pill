@@ -1,7 +1,10 @@
 export const css = `
 .dp-bar{position:relative;z-index:30;flex:none;height:50px;pointer-events:none;font-size:13px;line-height:20px;color:var(--foreground);font-variant-numeric:tabular-nums;interpolate-size:allow-keywords}
-/* The row belongs to the pill, so the details card keeps its place at the top. */
-[data-chat-column]:has(.dp-bar) [data-thread-details-panel=inline]{translate:0 -50px}
+/* Over a conversation the pill floats and the text scrolls behind it. Only the start of the conversation keeps clear. */
+[data-chat-column]:has(.messages-timeline-scroll.topbar-scroll-fade) .dp-bar{height:0}
+[data-chat-column]:has(.dp-bar) .messages-timeline-scroll.topbar-scroll-fade>.legend-list-content-container>:first-child{padding-top:36px}
+/* Otherwise (a new thread, or a warning at the top) the pill has a row of its own. The details card keeps its place. */
+[data-chat-column]:has(.dp-bar):not(:has(.messages-timeline-scroll.topbar-scroll-fade)) [data-thread-details-panel=inline]{translate:0 -50px}
 /* followPrompt() measures the prompt box: --x is its middle, --pill and --sheet the widest closed and open sizes. */
 .dp-slot{position:absolute;top:8px;left:var(--x,50%);width:var(--pill,min(46rem,100% - 24px));translate:-50% 0;display:flex;justify-content:center;container-type:inline-size;height:36px}
 .dp-slot.open{left:var(--open-x,50%);width:var(--sheet,min(46rem,100% - 24px))}
