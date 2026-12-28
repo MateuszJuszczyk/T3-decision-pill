@@ -22,8 +22,8 @@ It finds the GitHub repository of the project you have open and changes with it.
 You need the T3 Code desktop app, signed in to GitHub, and [Node.js](https://nodejs.org) 20 or newer.
 
 ```sh
-git clone https://github.com/MateuszJuszczyk/decision-pill
-cd decision-pill
+git clone https://github.com/MateuszJuszczyk/T3-decision-pill
+cd T3-decision-pill
 node setup.mjs
 ```
 
