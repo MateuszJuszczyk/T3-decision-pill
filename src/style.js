@@ -57,14 +57,16 @@ export const css = `
 @media(hover:hover){.dp-row{transition:background-color .12s ease}.dp-row:hover{background:var(--row)}
 /* Secondary actions show up on the row in use. */
 .dp-row .actions{position:absolute;right:0;top:0;padding:7px 10px 7px 40px;border-radius:10px;background:linear-gradient(90deg,#0000,var(--row) 32px);transition:opacity .12s ease}.dp-row:not(:hover):not(:focus-within) .actions{opacity:0}}
-.dp-row>.top{display:flex;align-items:baseline;gap:12px;min-width:0}
+.dp-row>.top{display:flex;align-items:flex-start;gap:12px;min-width:0}
+/* Statuses and numbers stay on the title's first line, however long the title is. */
+.dp-row>.top>:not(.main,.actions){display:flex;align-items:center;height:21px}
 .dp-row .main{flex:1;min-width:0;text-align:left;text-wrap:pretty}
 .dp-row.decided .main{font-weight:500}
 .dp-row.decided .top>button.main{cursor:pointer}
 .dp-row .why{margin-top:2px;color:var(--muted-foreground);font-size:13px;line-height:20px;max-width:72ch;overflow-wrap:anywhere;text-wrap:pretty}
 .dp-bar .why.folds{max-height:max-content;overflow:hidden;cursor:pointer;transition:max-height .24s var(--out)}
 .dp-bar .why.folded{max-height:40px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.dp-row .state{color:var(--muted-foreground);font-size:12px;flex:none;display:flex;gap:10px;align-self:center}
+.dp-row .state{color:var(--muted-foreground);font-size:12px;flex:none;gap:10px}
 .dp-row .quiet,.dp-more{color:var(--muted-foreground);font-size:12px;flex:none}
 .dp-row .quiet:hover,.dp-more:hover{color:var(--foreground)}
 .dp-head{display:flex;align-items:center;margin-bottom:4px}.dp-head h3{margin:0}
