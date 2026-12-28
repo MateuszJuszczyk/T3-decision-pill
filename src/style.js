@@ -78,6 +78,21 @@ export const css = `
 .dp-find button{display:inline-flex;padding:3px;margin-right:-4px;color:var(--muted-foreground)}
 .dp-row mark{border-radius:3px;background:color-mix(in srgb,var(--foreground) 18%,transparent);color:var(--foreground)}
 .dp-more{display:block;margin:6px 0 0 24px;min-height:24px}
+/* Only what is going on right now moves. Finished, failed and queued things stand still. */
+.dp-bar .go-spin{animation:pill-spin 1s steps(8) infinite}
+.dp-bar .go-swirl{animation:pill-swirl 1.6s ease-in-out infinite;transform-origin:50% 20%}
+.dp-bar .go-pulse{animation:pill-pulse 1.6s ease-in-out infinite}
+.dp-bar .go-look{animation:pill-look 4s ease-in-out infinite}
+.dp-bar .go-nudge{animation:pill-nudge 5s ease-in-out .6s infinite;transform-origin:50% 90%}
+/* New decisions twinkle twice and settle. */
+.dp-bar .go-twinkle{animation:pill-twinkle .9s ease-in-out .3s 2}
+@keyframes pill-spin{to{transform:rotate(1turn)}}
+@keyframes pill-swirl{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes pill-pulse{50%{opacity:.35}}
+@keyframes pill-look{0%,44%,56%,100%{transform:none}50%{transform:scaleY(.15)}}
+@keyframes pill-nudge{0%,12%,100%{transform:none}2%,6%{transform:rotate(-9deg)}4%,8%{transform:rotate(9deg)}}
+@keyframes pill-twinkle{50%{transform:scale(.6) rotate(45deg);opacity:.4}}
+@media(prefers-reduced-motion:reduce){.dp-bar :is(.go-spin,.go-swirl,.go-pulse,.go-look,.go-nudge,.go-twinkle){animation:none}}
 /* A question lines up with the sections below. Only its label has a colour. */
 .dp-ask{padding:4px 0 4px 24px}.dp-ask+.dp-ask{margin-top:14px}
 .dp-ask{overflow:clip;overflow-clip-margin:4px;transition:height .3s var(--out),padding .3s var(--out),opacity .2s var(--out)}.dp-ask.gone{height:0;padding-block:0;opacity:0;overflow-clip-margin:0px}
