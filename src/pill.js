@@ -13,6 +13,7 @@ const BUSY = ['running', 'starting', 'preparing']
 const POLL = 60_000
 
 const icons = {
+  working: 'M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16',
   testing: 'M8 3h8M10 3v6L4 20h16L14 9V3M8 14h8',
   pull: 'M6 8v12M4 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M18 18V9q0-3-3-3h-3m3-3-3 3 3 3M16 20a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
   issue: 'M4 6h16M4 12h11M4 18h6',
@@ -27,7 +28,7 @@ const spokes = () => Array.from({length: 8}, (_, i) =>
   h('path', {key: i, d: 'M12 2.5v5', strokeWidth: 2.4, opacity: .2 + .8 * i / 7, transform: `rotate(${45 * i} 12 12)`}))
 const icon = (name, still) => h('svg', {width: 14, height: 14, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8,
   strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, className: motions[name] && !still ? 'go-' + motions[name] : undefined},
-name === 'working' ? spokes() : h('path', {d: icons[name]}))
+name === 'working' && !still ? spokes() : h('path', {d: icons[name]}))
 const chevron = () => h('svg', {className: 'chevron dim', 'aria-hidden': true, width: 14, height: 14, viewBox: '0 0 16 16', fill: 'none'},
   h('path', {d: 'M4 6l4 4 4-4', stroke: 'currentColor', strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round'}))
 
@@ -226,7 +227,7 @@ function Pill({environmentId, project, threadId}) {
 
   const go = t => { toggle(false); openThread(t.environmentId, t.id) }
   const link = (url, label, className) => h('a', {href: url, target: '_blank', rel: 'noopener noreferrer', className}, label)
-  const heading = (name, title) => h('h3', null, icon(name, name === 'decision'), title)
+  const heading = (name, title) => h('h3', null, icon(name, name !== 'testing'), title)
   const item = i => h('div', {key: i.id, className: 'dp-row', 'data-item': i.id}, h('div', {className: 'top'},
     link(i.url, i.title, 'main cut'), i.kind === 'pull' && pullState(i) && h('span', {className: 'state'}, pullState(i)), link(i.url, i.label, 'quiet')))
   const thread = t => h('div', {key: t.id, className: 'dp-row'}, h('div', {className: 'top'},
